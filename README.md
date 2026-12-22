@@ -123,3 +123,7 @@ Do not publish without human approval after tarball validation, diff review, and
 5. Note the binary-name conflict: a scoped npm package already exports a `ghcp` bin, so simultaneous global installs can fail with `EEXIST` unless npm is forced. `npx ghcp` is unambiguous for this unscoped package; `npx` may still prefer an existing local/global binary, so smoke tests must use a clean temp project/prefix and pin `ghcp@1.0.0` for registry checks.
 6. Configure npm trusted publishing/OIDC for the `aminnez/ghcp-node` repository and publish workflow, then publish via the tag-triggered workflow (`npm publish --provenance`).
 7. After publication, smoke-test in a clean temp project: `npx --yes ghcp@1.0.0 --help`, install `ghcp@1.0.0` globally, run `ghcp --version`, and verify `npm view ghcp version bin engines`.
+
+## License
+
+MIT © Amin Nezampour — see [LICENSE](LICENSE).
