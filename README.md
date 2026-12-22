@@ -19,6 +19,14 @@ Or run without a global install:
 npx @aminnez/ghcp https://github.com/owner/repo/blob/main/README.md
 ```
 
+### Alternative: Dart version
+
+If you prefer the original Dart implementation, see [aminnez/ghcp](https://github.com/aminnez/ghcp) or install it from [pub.dev/packages/ghcp](https://pub.dev/packages/ghcp) (Dart SDK `>=3.8.1`):
+
+```sh
+dart pub global activate ghcp
+```
+
 ## Usage
 
 ```text
