@@ -9,14 +9,14 @@ Download files and directories from GitHub repositories without cloning. Zero ru
 ## Install
 
 ```sh
-npm install -g ghcp
+npm install -g @aminnez/ghcp
 ghcp https://github.com/owner/repo/tree/main/src
 ```
 
 Or run without a global install:
 
 ```sh
-npx ghcp https://github.com/owner/repo/blob/main/README.md
+npx @aminnez/ghcp https://github.com/owner/repo/blob/main/README.md
 ```
 
 ## Usage
@@ -113,16 +113,16 @@ Tests are deterministic and offline: fake `fetch` responses and temporary direct
 
 Do not publish without human approval after tarball validation, diff review, and terminal UI review.
 
-1. Recheck npm name availability immediately before first publish (`npm view ghcp version` should return 404). Names cannot be reserved.
+1. Recheck npm name availability immediately before first publish (`npm view @aminnez/ghcp version` should return 404). Names cannot be reserved.
 2. Run `npm run format:check && npm run typecheck && npm test && npm run build`.
 3. Inspect package contents with `npm pack --dry-run`, then `npm pack`.
 4. Smoke-test the packed tarball in a clean temp prefix:
-   - `npm install -g --prefix "$TMP" ./ghcp-1.0.0.tgz`
+   - `npm install -g --prefix "$TMP" ./aminnez-ghcp-1.0.0.tgz`
    - `"$TMP/bin/ghcp" --help` and `"$TMP/bin/ghcp" --version` (or Windows shim equivalents)
-   - `npx --yes --package ./ghcp-1.0.0.tgz ghcp --help`
-5. Note the binary-name conflict: a scoped npm package already exports a `ghcp` bin, so simultaneous global installs can fail with `EEXIST` unless npm is forced. `npx ghcp` is unambiguous for this unscoped package; `npx` may still prefer an existing local/global binary, so smoke tests must use a clean temp project/prefix and pin `ghcp@1.0.0` for registry checks.
+   - `npx --yes --package ./aminnez-ghcp-1.0.0.tgz ghcp --help`
+5. Note the binary-name conflict: another scoped npm package also exports a `ghcp` bin, so simultaneous global installs can fail with `EEXIST`. Use a clean temp prefix for smoke tests and pin `@aminnez/ghcp@1.0.0` for registry checks.
 6. Configure npm trusted publishing/OIDC for the `aminnez/ghcp-node` repository and publish workflow, then publish via the tag-triggered workflow (`npm publish --provenance`).
-7. After publication, smoke-test in a clean temp project: `npx --yes ghcp@1.0.0 --help`, install `ghcp@1.0.0` globally, run `ghcp --version`, and verify `npm view ghcp version bin engines`.
+7. After publication, smoke-test in a clean temp project: `npx --yes @aminnez/ghcp@1.0.0 --help`, install `@aminnez/ghcp@1.0.0` globally, run `ghcp --version`, and verify `npm view @aminnez/ghcp version bin engines`.
 
 ## License
 

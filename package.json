@@ -1,5 +1,5 @@
 {
-  "name": "ghcp",
+  "name": "@aminnez/ghcp",
   "version": "1.0.0",
   "description": "Download files and directories from GitHub repositories without cloning.",
   "license": "MIT",
