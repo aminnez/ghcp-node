@@ -179,8 +179,8 @@ test("single file defaults to the current directory", async (t) => {
     assert.deepEqual(result.failed, []);
     assert.equal(result.skipped, 0);
     assert.equal(
-      result.destination,
-      path.join(await realpath(dir), "file.txt"),
+      await realpath(result.destination),
+      await realpath(path.join(dir, "file.txt")),
     );
     assert.ok(result.elapsedMs >= 0);
     assert.equal(await readFile(path.join(dir, "file.txt"), "utf8"), "hello");
