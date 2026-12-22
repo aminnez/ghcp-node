@@ -1,0 +1,44 @@
+{
+  "name": "ghcp",
+  "version": "1.0.0",
+  "description": "Download files and directories from GitHub repositories without cloning.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "ghcp": "dist/cli/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aminnez/ghcp-node.git"
+  },
+  "homepage": "https://github.com/aminnez/ghcp-node#readme",
+  "bugs": {
+    "url": "https://github.com/aminnez/ghcp-node/issues"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test test/url.test.ts test/api.test.ts test/downloader.test.ts test/cli.test.ts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run format:check && npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  }
+}
