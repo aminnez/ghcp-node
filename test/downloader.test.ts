@@ -4,6 +4,7 @@ import {
   mkdir,
   readFile,
   readdir,
+  realpath,
   rm,
   writeFile,
 } from "node:fs/promises";
@@ -177,7 +178,10 @@ test("single file defaults to the current directory", async (t) => {
     assert.equal(result.downloaded, 1);
     assert.deepEqual(result.failed, []);
     assert.equal(result.skipped, 0);
-    assert.equal(result.destination, path.join(dir, "file.txt"));
+    assert.equal(
+      result.destination,
+      path.join(await realpath(dir), "file.txt"),
+    );
     assert.ok(result.elapsedMs >= 0);
     assert.equal(await readFile(path.join(dir, "file.txt"), "utf8"), "hello");
     assert.deepEqual(api.contentCalls, [
